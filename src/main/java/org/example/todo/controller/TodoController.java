@@ -33,7 +33,7 @@ public class TodoController {
     @GetMapping("/update-status/{id}")
     public String updateStatus(@PathVariable Long id){
         todoService.updateTask(id);
-        return "redirect:/";c
+        return "redirect:/";
     }
     @GetMapping("/delete/{id}")
     public String deleteTask(@PathVariable Long id) {
