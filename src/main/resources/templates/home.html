@@ -1,49 +1,72 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Todo Application</title>
+<meta charset="UTF-8">
+<title>Todo Application</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+body { background: linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; padding:30px 15px; }
+.container { max-width:750px; margin:auto; background:white; border-radius:16px; padding:30px; box-shadow:0 20px 40px rgba(0,0,0,0.2); }
+h1 { text-align:center; color:#333; margin-bottom:5px; }
+p.sub { text-align:center; color:#888; margin-bottom:25px; }
+form { display:flex; gap:10px; margin-bottom:25px; flex-wrap:wrap; }
+input[type="text"] { flex:1; min-width:200px; padding:12px; border:2px solid #eee; border-radius:10px; outline:none; font-size:15px; }
+input:focus { border-color:#667eea; }
+select { padding:12px; border:2px solid #eee; border-radius:10px; font-size:15px; }
+button { background:#667eea; color:white; border:none; padding:12px 22px; border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer; }
+button:hover { background:#5a67d8; }
+table { width:100%; border-collapse:collapse; }
+th { background:#f7f7f7; padding:12px; text-align:left; color:#555; font-size:13px; }
+td { padding:12px; border-bottom:1px solid #eee; font-size:14px; }
+.badge { padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
+.high { background:#ffe0e0; color:#c00; }
+.medium { background:#fff3cd; color:#856404; }
+.low { background:#d4edda; color:#155724; }
+.del { color:#e53e3e; text-decoration:none; font-weight:bold; }
+.del:hover { text-decoration:underline; }
+.empty { text-align:center; color:#999; padding:20px; }
+</style>
 </head>
 <body>
-
-<h1>Todo Application</h1>
+<div class="container">
+<h1>✅ My Todo App</h1>
+<p class="sub">Prince ka Todo - Live on Render</p>
 
 <form action="add-task" method="POST">
-    <input type="text" name="title" placeholder="Enter Title" required/>
-
-    <select name="priority">
-        <option value="high">High</option>
-        <option value="medium">Medium</option>
-        <option value="low">Low</option>
-    </select>
-
-    <button type="submit">Add Task</button>
+<input type="text" name="title" placeholder="Enter Title - jaise: Homework karna hai" required/>
+<select name="priority">
+<option value="high">High</option>
+<option value="medium">Medium</option>
+<option value="low">Low</option>
+</select>
+<button type="submit">+ Add Task</button>
 </form>
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>TITLE</th>
-        <th>Priority</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
-
-    <tr th:each="task : ${tasks}">
-        <td th:text="${task.id}"></td>
-        <td th:text="${task.title}"></td>
-        <td th:text="${task.priority}"></td>
-        <td th:text="${task.status}"></td>
-        <td>
-            <a th:href="@{/delete/{id}(id=${task.id})}" onclick="confirmDelete()">Delete</a>
-        </td>
-    </tr>
+<table>
+<tr>
+<th>ID</th>
+<th>TITLE</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+<tr th:each="task : ${tasks}">
+<td th:text="${task.id}"></td>
+<td th:text="${task.title}"></td>
+<td><span class="badge" th:classappend="${task.priority}" th:text="${task.priority}"></span></td>
+<td th:text="${task.status}"></td>
+<td>
+<a th:href="@{/delete/{id}(id=${task.id})}" onclick="return confirmDelete()" class="del">Delete</a>
+</td>
+</tr>
 </table>
-<script>
-    function confirmDelete(){
-        return confirm("Are you sure want to delete?");
-    }
-</script>
+<p th:if="${#lists.isEmpty(tasks)}" class="empty">Abhi koi task nahi hai. Upar se add karo 👆</p>
+</div>
 
+<script>
+function confirmDelete(){
+  return confirm("Are you sure want to delete?");
+}
+</script>
 </body>
 </html>
